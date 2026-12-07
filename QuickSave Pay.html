@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuickSave Pay</title>
+<style>
+:root{--p:#00baf2;--n:#012b72;--bg:#f2f5fa;--card:#fff;--text:#14233c;--muted:#78879f;--soft:#e8f6fd;--line:#eaeef5;--green:#0e9f6e;--red:#e04b4b;--outer:#d9e1ee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--p:#2cc8f7;--n:#06173a;--bg:#0e1524;--card:#17213a;--text:#e8eefc;--muted:#93a0ba;--soft:#1c3149;--line:#25304b;--green:#3ecf9b;--red:#ff7b7b;--outer:#070b14;color-scheme:dark}}
+:root[data-theme="dark"]{--p:#2cc8f7;--n:#06173a;--bg:#0e1524;--card:#17213a;--text:#e8eefc;--muted:#93a0ba;--soft:#1c3149;--line:#25304b;--green:#3ecf9b;--red:#ff7b7b;--outer:#070b14;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--outer);color:var(--text);font-family:system-ui,-apple-system,Arial,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);padding-bottom:96px;position:relative}
+.hd{background:linear-gradient(160deg,var(--n),#0a4fb3);color:#fff;padding:18px 18px 62px;border-radius:0 0 26px 26px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.who{display:flex;gap:10px;align-items:center}.who small{display:block;opacity:.75;font-size:12px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--p);display:grid;place-items:center;font-weight:700}
+.pill{background:#ffffff26;border-radius:20px;padding:8px 11px}
+.search{background:#fff;color:#7a889f;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14px}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:-40px 14px 0;background:var(--card);border-radius:18px;padding:16px 6px;box-shadow:0 8px 24px #0000001a}
+.tile{background:none;border:0;color:var(--text);font-size:12px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px}
+.tile i{font-style:normal;width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:21px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:14px 14px;box-shadow:0 4px 16px #0000000a}
+.label,.small{font-size:12.5px;color:var(--muted)}.bal{font-size:26px;font-weight:800;margin-top:2px}
+.mini{border:0;background:var(--p);color:#fff;font-weight:700;padding:10px 14px;border-radius:20px;cursor:pointer}
+.sec{font-weight:700;font-size:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px}
+.ppl{display:flex;gap:14px;overflow-x:auto}.ppl .tile i{border-radius:50%;background:var(--p);color:#fff;font-weight:700}
+.offer{background:linear-gradient(120deg,#7b3fe4,#e0409b);color:#fff;border-radius:18px;padding:16px;margin:14px}
+.offer b{font-size:16px}.offer p{margin:4px 0 0;font-size:13px;opacity:.9}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.ic{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:19px}
+.d{flex:1;min-width:0}.d b{font-size:14px}.d small{display:block;color:var(--muted);margin-top:3px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g{color:var(--green)}.tag{color:var(--green);font-size:11px;font-weight:600}
+.top{background:var(--n);color:#fff;padding:16px 16px 18px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.top button{border:0;background:#ffffff26;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+label{display:block;font-size:12.5px;color:var(--muted);margin:14px 0 6px}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}
+.chips{display:flex;gap:8px;margin-top:8px}.chips button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.btn{width:100%;padding:15px;border:0;border-radius:14px;background:var(--p);color:#fff;font-weight:800;font-size:16px;margin-top:18px;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--p)}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:10px}
+.note{background:var(--soft);border-radius:12px;padding:11px;font-size:12.5px;margin-top:14px;line-height:1.45}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--card);display:flex;align-items:flex-end;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--muted);font-size:11.5px;cursor:pointer}nav button b{display:block;font-size:21px;font-weight:400}nav button.on{color:var(--p);font-weight:700}
+nav .fab b{width:58px;height:58px;border-radius:50%;background:var(--p);color:#fff;margin:-28px auto 2px;display:grid;place-items:center;font-size:26px;box-shadow:0 6px 16px #00baf266;border:4px solid var(--card)}
+.ok{text-align:center}.chk{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;font-size:32px;display:grid;place-items:center;margin:8px auto 12px}
+.vf{height:230px;border-radius:20px;background:#0b1220;position:relative;overflow:hidden;margin:14px}
+.vf:before{content:"";position:absolute;inset:34px;border:3px solid var(--p);border-radius:18px}
+.vf i{position:absolute;left:44px;right:44px;height:2px;background:var(--p);box-shadow:0 0 12px var(--p);animation:sc 2s ease-in-out infinite alternate}
+@keyframes sc{from{top:50px}to{top:178px}}.vf p{position:absolute;bottom:8px;width:100%;text-align:center;color:#9fb0cc;font-size:12px;margin:0}
+.chip2{display:flex;gap:8px;margin-bottom:6px}.chip2 button{padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}.chip2 .on{background:var(--p);color:#fff;border-color:var(--p)}
+.ov{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:20}.ov.on{display:flex}
+.sh{background:var(--card);width:100%;max-width:430px;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));text-align:center}
+.dots{display:flex;gap:14px;justify-content:center;margin:16px 0 4px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--p)}.dots i.f{background:var(--p)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.pad button{padding:15px;font-size:20px;border:0;border-radius:12px;background:var(--bg);color:var(--text);cursor:pointer}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#14233c;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:30;display:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--n);z-index:40}
+#site{width:100%}.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.nav0{background:var(--n);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;padding:14px 0}.nav0 .logo{font-size:18px}.links{display:flex;gap:20px;font-size:14px}.links a{cursor:pointer;opacity:.85}
+@media(max-width:640px){.links{display:none}}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;align-items:center;padding:44px 20px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:12px 0}.hero p{color:var(--muted);font-size:17px;line-height:1.5}
+.badge{background:var(--soft);color:var(--p);padding:6px 12px;border-radius:20px;font-size:12.5px;font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.cta .btn{margin:0}
+.mock{display:flex;justify-content:center}.mph{width:250px;background:var(--card);border-radius:32px;padding:20px 16px;box-shadow:0 20px 50px #0003;border:6px solid var(--n)}
+.mt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;text-align:center}.mt i{font-style:normal;background:var(--soft);border-radius:12px;padding:10px 0;font-size:18px}
+h2.t{text-align:center;font-size:28px;margin:50px 0 24px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.fg .card{margin:0}.fg .ic{margin-bottom:10px}.fg p{color:var(--muted);font-size:14px;line-height:1.5;margin:6px 0 0}
+.step{text-align:center}.step .chk{background:var(--p)}
+details{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}details p{color:var(--muted);font-size:14px;line-height:1.5;margin:8px 0 0}
+.band{background:linear-gradient(120deg,var(--n),#0a4fb3);color:#fff;text-align:center;border-radius:24px;padding:40px 20px;margin:50px 0}
+footer{background:var(--n);color:#b8c6e0;text-align:center;font-size:13px;padding:26px 20px;line-height:1.6}
+:root{--p:#5b4bff;--n:#120c3a;--bg:#f6f5fc;--soft:#efedff;--line:#ebe8f7;--outer:#e4e1f3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--p:#8b7dff;--n:#0b0720;--bg:#0c0a18;--card:#16132b;--soft:#221d44;--line:#272244;--outer:#06040f}}
+:root[data-theme="dark"]{--p:#8b7dff;--n:#0b0720;--bg:#0c0a18;--card:#16132b;--soft:#221d44;--line:#272244;--outer:#06040f}
+body{font-family:"Inter",system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.hd,.top{background:radial-gradient(circle at 90% 0%,#7c6cff66,transparent 55%),linear-gradient(160deg,var(--n),#2a1a8f)}
+.hd{border-radius:0 0 32px 32px}.top{border-radius:0 0 24px 24px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.av{background:linear-gradient(135deg,#7c6cff,#00c2ff);color:#fff}
+.card{border-radius:22px;border:1px solid var(--line);box-shadow:0 8px 24px #3b2fa014}
+.big{border-radius:24px;box-shadow:0 16px 36px #2a1a8f26;border:1px solid var(--line)}
+.tile i{color:#fff;box-shadow:0 6px 14px #0002}
+.big .tile:nth-child(4n+1) i,.grid .tile:nth-child(4n+1) i{background:linear-gradient(135deg,#6c5ce7,#a29bfe)}
+.big .tile:nth-child(4n+2) i,.grid .tile:nth-child(4n+2) i{background:linear-gradient(135deg,#00b894,#55efc4)}
+.big .tile:nth-child(4n+3) i,.grid .tile:nth-child(4n+3) i{background:linear-gradient(135deg,#ff9f43,#feca57)}
+.big .tile:nth-child(4n+4) i,.grid .tile:nth-child(4n+4) i{background:linear-gradient(135deg,#fd5c8a,#ff8fb1)}
+.ppl .tile i{background:linear-gradient(135deg,#7c6cff,#00c2ff)!important}
+.wc{margin:16px 14px;border-radius:26px;padding:20px;color:#fff;background:linear-gradient(135deg,#5b4bff,#00a8ff);box-shadow:0 18px 36px #5b4bff55;position:relative;overflow:hidden}
+.wc:after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:#ffffff22}
+.wb{font-size:34px;font-weight:800;margin:8px 0 2px;letter-spacing:-.5px}
+.wbtn{flex:1;border:0;border-radius:14px;padding:12px 8px;font-weight:700;background:#ffffff2e;color:#fff;cursor:pointer;position:relative;z-index:1;backdrop-filter:blur(6px)}
+.row.g2{gap:10px}
+.btn,.mini{background:linear-gradient(135deg,#5b4bff,#00a8ff);box-shadow:0 8px 18px #5b4bff44}.btn.alt{background:var(--soft);color:var(--p);box-shadow:none}
+.ic{background:var(--soft);border-radius:15px}
+.item{border-radius:12px;transition:background .15s}.item:active{background:var(--soft)}
+nav{border-radius:24px 24px 0 0;box-shadow:0 -8px 26px #2a1a8f1a}
+.fab b{background:linear-gradient(135deg,#5b4bff,#00c2ff);box-shadow:0 8px 20px #5b4bff66}
+.sh{border-radius:30px 30px 0 0}
+input:focus,select:focus{outline:2px solid var(--p);border-color:transparent}
+.band{background:radial-gradient(circle at 90% 0%,#7c6cff66,transparent 55%),linear-gradient(120deg,var(--n),#4b3fe0)}
+.nav0{background:var(--n)}
+#v>*{animation:up .35s both}#v>*:nth-child(2){animation-delay:.05s}#v>*:nth-child(3){animation-delay:.1s}#v>*:nth-child(4){animation-delay:.15s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.seeall{color:var(--p);font-weight:700;font-size:13px;cursor:pointer}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 14px 0}.sum div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 6px 16px #3b2fa010}.sum b{display:block;font-size:15px;margin-top:3px}
+.dh{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin:16px 0 2px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;text-align:right}.kv span{color:var(--muted);text-align:left}
+</style>
+</head>
+<body>
+<div id="site">
+<header class="nav0"><div class="wrap row"><b class="logo">💸 QuickSave</b><div class="links"><a onclick="sc('features')">Features</a><a onclick="sc('how')">How it works</a><a onclick="sc('faq')">FAQ</a></div><button class="mini" onclick="go('home')">Open App</button></div></header>
+<section class="hero wrap"><div><span class="badge">Demo payments app</span><h1>Pay, recharge and save in seconds</h1><p>QuickSave brings scan and pay, bill payments, mobile recharges and cashback into one simple wallet. Try the full app right here in your browser.</p><div class="cta"><button class="btn" style="width:auto;padding:14px 26px" onclick="go('home')">Open the app</button><button class="btn alt" style="width:auto;padding:14px 26px" onclick="sc('features')">See features</button></div></div>
+<div class="mock"><div class="mph"><div class="label">Wallet balance</div><div class="bal">₹1,500.00</div><div class="mt"><i>⌗</i><i>📱</i><i>🏦</i><i>🧾</i></div><div class="item"><div class="ic">☕</div><div class="d"><b>Chai Point</b><small>Today</small></div><b>−₹60</b></div><div class="item"><div class="ic">📶</div><div class="d"><b>Jio</b><small>Recharge</small></div><b>−₹239</b></div></div></div></section>
+<section id="features" class="wrap"><h2 class="t">Everything in one wallet</h2><div class="fg">
+<div class="card"><div class="ic">⌗</div><b>Scan &amp; Pay</b><p>Pay shops and merchants by scanning a QR code.</p></div>
+<div class="card"><div class="ic">📱</div><b>Send to anyone</b><p>Transfer to a mobile number or a bank account in a few taps.</p></div>
+<div class="card"><div class="ic">💡</div><b>Recharge &amp; bills</b><p>Mobile, electricity, DTH, gas and broadband, all in one place.</p></div>
+<div class="card"><div class="ic">🎁</div><b>Cashback</b><p>Earn 1% cashback on every recharge and bill payment.</p></div>
+<div class="card"><div class="ic">🔒</div><b>PIN protected</b><p>Every payment needs your 4-digit PIN, which you can change anytime.</p></div>
+<div class="card"><div class="ic">🧾</div><b>Passbook</b><p>A clear history of everything you paid and received.</p></div></div></section>
+<section id="how" class="wrap"><h2 class="t">How it works</h2><div class="fg"><div class="step card"><div class="chk">1</div><b>Open the app</b><p>No sign-up needed for the demo.</p></div><div class="step card"><div class="chk">2</div><b>Add money</b><p>Top up your demo wallet.</p></div><div class="step card"><div class="chk">3</div><b>Pay and earn</b><p>Pay, recharge and collect cashback.</p></div></div></section>
+<section id="faq" class="wrap"><h2 class="t">Questions</h2>
+<details><summary>Is this real money?</summary><p>No. QuickSave is a demo. All payments are simulated and no bank, UPI or merchant is connected.</p></details>
+<details><summary>What is the demo PIN?</summary><p>It is 1234. You can change it from Profile, then Change UPI PIN.</p></details>
+<details><summary>Is my data saved?</summary><p>Your balance, history and profile are stored only in this browser on this device.</p></details>
+<div class="band"><h2 style="margin:0 0 14px">Ready to try it?</h2><button class="btn" style="width:auto;padding:14px 30px;margin:0" onclick="go('home')">Open QuickSave</button></div></section>
+<footer>© 2026 QuickSave · Demo project, not a licensed financial service.<br>Payments are simulated. No real money is moved.</footer>
+</div>
+<div class="app" id="app" style="display:none"><div id="v"></div>
+<nav><button data-t="home" onclick="go('home')"><b>⌂</b>Home</button><button data-t="pb" onclick="go('pb')"><b>🕘</b>History</button><button class="fab" data-t="scan" onclick="go('scan')"><b>⌗</b>Scan</button><button data-t="profile" onclick="go('profile')"><b>👤</b>Profile</button><button data-t="site" onclick="go('site')"><b>🌐</b>Website</button></nav>
+</div>
+<div class="ov" id="ov"><div class="sh" id="sh"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='quicksave-v2',$=id=>document.getElementById(id);
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PPL=[['Ravi','9876543210'],['Priya','9123456780'],['Amma','9988776655'],['Karthik','9012345678']];
+const MERCH=[['Chai Point','☕'],['Campus Canteen','🍽️'],['Book Shop','📚'],['Metro Mart','🛒'],['City Pharmacy','💊']];
+const AMT={id:'amt',l:'Amount (₹)',type:'number',ph:'0'},NOTE={id:'note',l:'Note (optional)',opt:1};
+const MOB={id:'to',l:'Mobile number',type:'tel',ph:'10-digit number',pat:/^[6-9]\d{9}$/,err:'Enter a valid 10-digit mobile number'};
+const sel=a=>a.map(x=>[x,x]);
+const bill=(t,ic,prov,idl)=>({t,ic,cat:'Bills',cb:.01,f:[{id:'p',l:'Provider',sel:sel(prov)},{id:'cid',l:idl,pat:/^[A-Za-z0-9]{5,15}$/,err:'Enter a valid '+idl.toLowerCase()},AMT],to:f=>f.p});
+const SV={
+mobile:{t:'Pay to Mobile',ic:'📱',cat:'Transfer',f:[MOB,AMT,NOTE],to:f=>'+91 '+f.to},
+bank:{t:'Send to Bank',ic:'🏦',cat:'Transfer',f:[{id:'name',l:'Account holder name',pat:/^.{2,}$/,err:'Enter the account holder name'},{id:'acc',l:'Account number',type:'tel',pat:/^\d{9,18}$/,err:'Account number must be 9 to 18 digits'},{id:'ifsc',l:'IFSC code',pat:/^[A-Za-z]{4}0[A-Za-z0-9]{6}$/,err:'Enter a valid IFSC, e.g. HDFC0001234'},AMT],to:f=>f.name},
+scan:{t:'Pay Merchant',ic:'⌗',cat:'Merchant',f:[{id:'m',l:'Paying to',sel:MERCH.map(m=>[m[0],m[0]])},AMT,NOTE],to:f=>f.m},
+recharge:{t:'Mobile Recharge',ic:'📶',cat:'Recharge',cb:.01,f:[MOB,{id:'op',l:'Operator',sel:sel(['Jio','Airtel','Vi','BSNL'])},{id:'plan',l:'Plan',sel:[[239,'₹239 · 1.5GB/day · 28 days'],[299,'₹299 · 2GB/day · 28 days'],[479,'₹479 · 1.5GB/day · 56 days'],[666,'₹666 · 1.5GB/day · 84 days']]}],amt:f=>+f.plan,to:f=>f.op+' · '+f.to},
+elec:bill('Electricity Bill','💡',['TNEB','BESCOM','MSEDCL','Tata Power'],'Consumer number'),
+dth:bill('DTH Recharge','📡',['Tata Play','Airtel DTH','Dish TV','Sun Direct'],'Customer ID'),
+gas:bill('Gas Cylinder','🔥',['Indane','HP Gas','Bharat Gas'],'Registered mobile or LPG ID'),
+net:bill('Broadband','🌐',['ACT Fibernet','Airtel Xstream','JioFiber'],'Account number'),
+add:{t:'Add Money',ic:'＋',cat:'Top-up',in:1,f:[AMT]}
+};
+const fresh=()=>({bal:1500,cb:0,tx:[{id:'TXN00000001',ic:'＋',title:'Welcome top-up',sub:'Add Money',amt:1500,type:'in',t:Date.now()-864e5}]});
+let S=fresh();
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&typeof p.bal==='number'&&Array.isArray(p.tx))S=p}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+S.u=S.u||{name:'Gopi',phone:'9876543210',email:'',joined:Date.now()};
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(()=>t.style.display='none',2200)}
+function show(html,tab){$('v').innerHTML=html;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));window.scrollTo(0,0)}
+const when=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?'Today, '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString([],{day:'numeric',month:'short'})};
+const row=x=>`<div class="item" onclick="detail('${x.id}')" style="cursor:pointer"><div class="ic">${x.ic}</div><div class="d"><b>${esc(x.title)}</b><small>${esc(x.sub)} · ${when(x.t)}</small></div><div style="text-align:right"><b class="${x.type==='in'?'g':''}">${x.type==='in'?'+':'−'}${inr(x.amt)}</b>${x.cb?`<div class="tag">+${inr(x.cb)} cashback</div>`:''}</div></div>`;
+const tile=(on,ic,l)=>`<button class="tile" onclick="${on}"><i>${ic}</i>${l}</button>`;
+function setView(v){$('site').style.display=v==='site'?'block':'none';$('app').style.display=v==='app'?'block':'none';window.scrollTo(0,0)}
+function sc(id){$(id).scrollIntoView({behavior:'smooth'})}
+function go(k){
+ try{history.replaceState(null,'','#'+k)}catch(e){}
+ if(k==='site')return setView('site');
+ setView('app');
+ if(k==='profile')return profile();
+ if(k==='home')return show(`<div class="hd"><div class="row"><div class="who" onclick="go('profile')" style="cursor:pointer"><div class="av">${esc(S.u.name[0]||'G')}</div><div><small>Welcome back</small><b>${esc(S.u.name)}</b></div></div><div class="pill" onclick="toast('No new notifications')">🔔</div></div><div class="search">🔍 Search payments, bills, people</div></div>
+ <div class="big">${tile("go('scan')",'⌗','Scan &amp; Pay')+tile("openForm('mobile')",'📱','To Mobile')+tile("openForm('bank')",'🏦','To Bank')+tile("go('pb')",'🕘','History')}</div>
+ <div class="wc"><div class="row"><span style="opacity:.85;font-size:13px">Wallet balance</span><span class="pill" style="font-size:12px">${esc(upi())}</span></div><div class="wb">${inr(S.bal)}</div><div class="row g2" style="margin-top:14px"><button class="wbtn" onclick="openForm('add')">＋ Add money</button><button class="wbtn" onclick="go('pb')">🕘 View history</button></div></div>
+ <div class="card"><div class="sec">Recharge &amp; Bills</div><div class="grid">${tile("openForm('recharge')",'📶','Mobile')+tile("openForm('elec')",'💡','Electricity')+tile("openForm('dth')",'📡','DTH')+tile("openForm('gas')",'🔥','Gas')+tile("openForm('net')",'🌐','Broadband')+tile("openForm('add')",'＋','Add Money')+tile("go('pb')",'🕘','History')+tile("toast('Cashback earned: ${inr(S.cb)}')",'🎁','Rewards')}</div></div>
+ <div class="card"><div class="sec">Pay people</div><div class="ppl">${PPL.map(p=>tile(`openForm('mobile',{to:'${p[1]}'})`,p[0][0],p[0])).join('')}</div></div>
+ <div class="offer"><b>1% cashback 🎉</b><p>On every recharge and bill payment. Earned so far: ${inr(S.cb)}</p></div>
+ <div class="card"><div class="row" style="margin-bottom:6px"><div class="sec" style="margin:0">Recent transactions</div><a class="seeall" onclick="go('pb')">See all ›</a></div>${S.tx.slice(0,4).map(row).join('')||'<p class="small">No transactions yet</p>'}</div>
+ <p class="small" style="text-align:center">Demo app · payments are simulated</p>`,'home');
+ if(k==='scan')return show(`<div class="top"><button onclick="go('home')">‹</button>Scan &amp; Pay</div><div class="vf"><i></i><p>Point at any QR code (camera is simulated)</p></div>
+ <div class="card"><div class="sec">Try a demo QR</div>${MERCH.map(m=>`<div class="item" onclick="openForm('scan',{m:'${m[0]}'})" style="cursor:pointer"><div class="ic">${m[1]}</div><div class="d"><b>${m[0]}</b><small>Tap to pay</small></div><span class="small">›</span></div>`).join('')}</div>`,'scan');
+ if(k==='pb')return pb('all');
+}
+let HF='all',HQ='';
+const day=t=>{const d=new Date(t),n=new Date(),y=new Date(Date.now()-864e5);return d.toDateString()===n.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+function pb(f){
+ HF=f||HF||'all';
+ const sp=S.tx.filter(x=>x.type==='out').reduce((a,x)=>a+x.amt,0),rc=S.tx.filter(x=>x.type==='in').reduce((a,x)=>a+x.amt,0);
+ show(`<div class="top"><button onclick="go('home')">‹</button>Transaction history</div>
+ <div class="sum"><div><span class="label">Spent</span><b>${inr(sp)}</b></div><div><span class="label">Received</span><b class="g">${inr(rc)}</b></div><div><span class="label">Cashback</span><b class="g">${inr(S.cb)}</b></div></div>
+ <div class="card"><input id="hq" placeholder="Search by name, type or ID" value="${esc(HQ)}" oninput="HQ=this.value;hl()"><div class="chip2" style="margin:12px 0 0">${[['all','All'],['out','Paid'],['in','Received']].map(c=>`<button class="${c[0]===HF?'on':''}" onclick="pb('${c[0]}')">${c[1]}</button>`).join('')}</div><div id="hl"></div></div>
+ <div class="card"><button class="btn alt" style="margin:0" onclick="if(confirm('Reset balance and history?')){S=Object.assign(fresh(),{u:S.u,pin:S.pin,theme:S.theme});save();go('home')}">Reset demo data</button></div>`,'pb');
+ hl();
+}
+function hl(){
+ const q=HQ.trim().toLowerCase();let last='';
+ const L=S.tx.filter(x=>(HF==='all'||(HF==='out'?x.type==='out':x.type==='in'))&&(!q||(x.title+' '+x.sub+' '+x.id).toLowerCase().includes(q)));
+ $('hl').innerHTML=L.map(x=>{const d=day(x.t),h=d!==last?`<div class="dh">${d}</div>`:'';last=d;return h+row(x)}).join('')||'<p class="small" style="text-align:center;padding:18px 0">No transactions found</p>';
+}
+function detail(id){
+ const x=S.tx.find(t=>t.id===id);if(!x)return;
+ $('sh').innerHTML=`<div class="chk" style="margin:0 auto 10px;background:${x.type==='in'?'var(--green)':'var(--p)'}">${x.type==='in'?'＋':'↗'}</div><div class="small">${x.type==='in'?'Received':'Paid'}</div><div class="bal" style="font-size:32px">${inr(x.amt)}</div><h3 style="margin:6px 0 12px">${esc(x.title)}</h3><div class="kv"><span>Type</span><b>${esc(x.sub)}</b></div><div class="kv"><span>Date</span><b>${new Date(x.t).toLocaleString()}</b></div><div class="kv"><span>Transaction ID</span><b>${esc(x.id)}</b></div><div class="kv"><span>Status</span><b class="g">Successful</b></div>${x.cb?`<div class="kv"><span>Cashback</span><b class="g">+${inr(x.cb)}</b></div>`:''}<button class="btn alt" onclick="$('ov').classList.remove('on')">Close</button>`;
+ $('ov').classList.add('on');
+}
+function pbOld(f){
+ const L=S.tx.filter(x=>f==='all'||(f==='out'?x.type==='out':x.type==='in')),sp=S.tx.filter(x=>x.type==='out').reduce((a,x)=>a+x.amt,0);
+ show(`<div class="top"><button onclick="go('home')">‹</button>Passbook</div>
+ <div class="card row"><div><div class="label">Total spent</div><b>${inr(sp)}</b></div><div style="text-align:right"><div class="label">Cashback earned</div><b class="g">${inr(S.cb)}</b></div></div>
+ <div class="card"><div class="chip2">${[['all','All'],['out','Paid'],['in','Received']].map(c=>`<button class="${c[0]===f?'on':''}" onclick="pb('${c[0]}')">${c[1]}</button>`).join('')}</div>${L.map(row).join('')||'<p class="small" style="text-align:center">No transactions</p>'}</div>
+ <div class="card"><button class="btn alt" style="margin:0" onclick="if(confirm('Reset balance and history?')){S=fresh();save();go('home')}">Reset demo data</button></div>`,'pb');
+}
+let cur=null;
+function openForm(k,pre={}){
+ const c=SV[k];cur=k;
+ show(`<div class="top"><button onclick="go('home')">‹</button>${c.t}</div><div class="card">${c.f.map(x=>`<label for="f_${x.id}">${x.l}</label>${x.sel?`<select id="f_${x.id}">${x.sel.map(o=>`<option value="${o[0]}" ${pre[x.id]==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>`:`<input id="f_${x.id}" type="${x.type||'text'}" ${x.type==='tel'?'inputmode="numeric"':''} placeholder="${x.ph||''}" value="${esc(pre[x.id]||'')}" ${x.id==='amt'?'min="1" step="0.01"':''} maxlength="60">`}`).join('')}
+ ${c.in?`<div class="chips">${[100,500,1000,2000].map(v=>`<button onclick="$('f_amt').value=${v}">₹${v}</button>`).join('')}</div><div class="note">A real wallet needs a licensed provider and KYC. Top-ups here are simulated.</div>`:`<div class="row" style="margin-top:16px"><span class="label">Wallet balance</span><b>${inr(S.bal)}</b></div>`}
+ <div class="err" id="err"></div><button class="btn" onclick="submitForm()">${c.in?'Add money':'Proceed to pay'}</button></div>`,'');
+}
+function submitForm(){
+ const c=SV[cur],f={};
+ for(const x of c.f){const v=$('f_'+x.id).value.trim();f[x.id]=v;if(x.pat&&!x.pat.test(v))return $('err').textContent=x.err}
+ const a=c.amt?c.amt(f):Math.round(parseFloat(f.amt)*100)/100;
+ if(!isFinite(a)||a<=0)return $('err').textContent='Enter a valid amount';
+ if(a>100000)return $('err').textContent='Demo limit is ₹1,00,000 per transaction';
+ if(c.in)return finish(f,a);
+ if(a>S.bal)return $('err').textContent='Insufficient balance. Please add money first.';
+ pin(a,c.to(f),()=>finish(f,a));
+}
+let P='';
+function pin(a,to,ok){
+ P='';pin.ok=ok;
+ $('sh').innerHTML=`<div class="small">Paying to ${esc(to)}</div><div class="bal">${inr(a)}</div><div class="small" style="margin-top:10px">Enter 4-digit UPI PIN${S.pin?'':' (demo PIN: 1234)'}</div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="err" id="perr" style="text-align:center"></div>
+ <div class="pad">${[1,2,3,4,5,6,7,8,9,'✕',0,'⌫'].map(n=>`<button onclick="key('${n}')">${n}</button>`).join('')}</div>`;
+ $('ov').classList.add('on');
+}
+function key(n){
+ if(n==='✕'){$('ov').classList.remove('on');return}
+ if(n==='⌫')P=P.slice(0,-1);else if(P.length<4)P+=n;
+ document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('f',i<P.length));
+ if(P.length===4){
+  if(P===(S.pin||'1234')){$('ov').classList.remove('on');pin.ok()}
+  else{$('perr').textContent='Incorrect PIN. Try again.';P='';setTimeout(()=>document.querySelectorAll('#dots i').forEach(d=>d.classList.remove('f')),250)}
+ }
+}
+function finish(f,a){
+ const c=SV[cur],cb=c.cb?Math.round(a*c.cb*100)/100:0,m=MERCH.find(m=>m[0]===f.m);
+ const tx={id:'TXN'+String(Date.now()).slice(-8),ic:c.in?'＋':(m?m[1]:c.ic),title:c.in?'Money added':c.to(f),sub:c.t,amt:a,type:c.in?'in':'out',t:Date.now(),cb};
+ S.bal=Math.round((S.bal+(c.in?a:-a))*100)/100;S.cb=Math.round((S.cb+cb)*100)/100;S.tx.unshift(tx);save();
+ show(`<div class="top">Payment status</div><div class="card ok"><div class="chk">✓</div><h2 style="margin:0">${c.in?'Money added':'Payment successful'}</h2><p class="small">${esc(tx.id)} · ${when(tx.t)}</p><div class="bal" style="font-size:34px">${inr(a)}</div><p>${c.in?'To your wallet':'To '+esc(tx.title)}</p>${cb?`<div class="note g">🎁 You earned ${inr(cb)} cashback</div>`:''}<div class="note">Demo receipt only. Not proof of a real payment.</div><button class="btn" onclick="go('home')">Done</button><button class="btn alt" onclick="go('pb')">View history</button></div>`,'');
+}
+const upi=()=>(S.u.name.toLowerCase().replace(/[^a-z0-9]/g,'')||'user')+'@quicksave';
+function profile(){
+ const u=S.u;
+ show(`<div class="hd" style="text-align:center;padding-bottom:70px"><div class="row" style="justify-content:flex-start"><button class="pill" style="border:0;color:#fff;cursor:pointer" onclick="go('home')">‹</button></div><div class="av" style="width:76px;height:76px;font-size:32px;margin:6px auto 10px">${esc(u.name[0]||'G')}</div><h2 style="margin:0">${esc(u.name)}</h2><div style="opacity:.8;font-size:13px;margin-top:4px">+91 ${esc(u.phone)}${u.email?' · '+esc(u.email):''}</div><div class="pill" style="display:inline-block;margin-top:10px;font-size:13px">UPI: ${esc(upi())}</div></div>
+ <div class="big" style="grid-template-columns:repeat(3,1fr);text-align:center"><div><b>${S.tx.length}</b><div class="label">Transactions</div></div><div><b class="g">${inr(S.cb)}</b><div class="label">Cashback</div></div><div><b>${new Date(u.joined).toLocaleDateString([],{month:'short',year:'numeric'})}</b><div class="label">Member since</div></div></div>
+ <div class="card"><div class="item"><div class="ic">✅</div><div class="d"><b>KYC status</b><small>Demo account, no documents needed</small></div><span class="tag">Verified</span></div></div>
+ <div class="card">${[['✏️','Edit profile','editProfile()'],['🔑','Change UPI PIN','pinForm()'],['🌓','Switch light / dark theme','toggleTheme()'],['🛟','Help &amp; support',"toast('Support is a demo feature')"],['📄','Terms &amp; privacy',"toast('Demo app: data stays in your browser')"],['🌐','Main website',"go('site')"],['🚪','Log out','logout()']].map(m=>`<div class="item" onclick="${m[2]}" style="cursor:pointer"><div class="ic">${m[0]}</div><div class="d"><b>${m[1]}</b></div><span class="small">›</span></div>`).join('')}</div>`,'profile');
+}
+function formPage(t,body,btn,fn){show(`<div class="top"><button onclick="go('profile')">‹</button>${t}</div><div class="card">${body}<div class="err" id="err"></div><button class="btn" onclick="${fn}">${btn}</button></div>`,'profile')}
+function editProfile(){const u=S.u;formPage('Edit profile',`<label for="e_name">Full name</label><input id="e_name" maxlength="30" value="${esc(u.name)}"><label for="e_phone">Mobile number</label><input id="e_phone" type="tel" inputmode="numeric" maxlength="10" value="${esc(u.phone)}"><label for="e_mail">Email (optional)</label><input id="e_mail" type="email" maxlength="60" value="${esc(u.email)}">`,'Save changes','saveProfile()')}
+function saveProfile(){
+ const n=$('e_name').value.trim(),p=$('e_phone').value.trim(),m=$('e_mail').value.trim();
+ if(n.length<2)return $('err').textContent='Enter your name';
+ if(!/^[6-9]\d{9}$/.test(p))return $('err').textContent='Enter a valid 10-digit mobile number';
+ if(m&&!/^\S+@\S+\.\S+$/.test(m))return $('err').textContent='Enter a valid email';
+ S.u.name=n;S.u.phone=p;S.u.email=m;save();toast('Profile updated');profile();
+}
+function pinForm(){const f=(id,l)=>`<label for="${id}">${l}</label><input id="${id}" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits">`;formPage('Change UPI PIN',f('p0','Current PIN')+f('p1','New PIN')+f('p2','Confirm new PIN'),'Update PIN','savePin()')}
+function savePin(){
+ const a=$('p0').value,b=$('p1').value,c=$('p2').value;
+ if(a!==(S.pin||'1234'))return $('err').textContent='Current PIN is incorrect';
+ if(!/^\d{4}$/.test(b))return $('err').textContent='New PIN must be exactly 4 digits';
+ if(b!==c)return $('err').textContent='PINs do not match';
+ S.pin=b;save();toast('PIN changed');profile();
+}
+function toggleTheme(){const d=document.documentElement,dark=d.dataset.theme==='dark'||(!d.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);S.theme=dark?'light':'dark';d.dataset.theme=S.theme;save();profile()}
+function logout(){if(confirm('Log out and return to the main website? Your data stays saved on this device.'))go('site')}
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov'&&!$('dots'))$('ov').classList.remove('on')});
+const h=location.hash.slice(1);go(['home','scan','pb','profile'].includes(h)?h:'site');
+</script>
+</body>
+</html>
